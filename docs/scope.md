@@ -12,6 +12,7 @@ Frozen on 2026-12-23. Anything not on this list goes in [later.md](later.md). Ch
 - [ ] **Gated download**: logged-in, verified users only. Records a `download_events` row, upserts `user_access` and returns a signed URL that expires in 5 minutes.
 - [ ] **Account settings**
   - [ ] Marketing consent toggle. Each change writes a `consent_events` row.
+  - [ ] Unsubscribe link (`GET /api/unsubscribe`) that turns marketing consent off and writes a `consent_events` row.
   - [ ] Delete account, with a confirm step. Removes personal data and ends the session.
 - [ ] **Legal pages**: Privacy Policy (versioned, includes the future-operator transfer sentence), Terms of Use, Contact.
 - [ ] **Admin-free upload script**: `npm run pack <slug>` builds, scans, hashes and uploads toolkits. There is no admin UI.
@@ -33,9 +34,7 @@ These are the baseline the v1 features need. They are not extra features.
 - [ ] Every toolkit ships with an MIT `LICENSE` and passes a dependency licence check
 - [ ] AI output is never asked to reproduce an existing repo, template or paid product
 
-## Open questions
+## Scope changes
 
-The workflow doc builds these in Phase 4, but they are not on the Phase 0 scope list. Decide before Phase 4:
-
-- [ ] **Unsubscribe link** (`GET /api/unsubscribe`, Phase 4 #11, checked in Phase 8). Recommendation: keep it in v1, because it is part of consent handling.
-- [ ] **Feedback form** (`POST /api/feedback`, Phase 4 #12). Recommendation: move it to later unless you want the research data from launch.
+- 2026-12-23: **Unsubscribe link** added to v1. Reason: it is part of consent handling.
+- 2026-12-23: **Feedback form** (`POST /api/feedback`, Phase 4 #12) moved to [later.md](later.md). Reason: it was not on the Phase 0 scope list and v1 works without it.

@@ -3,9 +3,9 @@
 Everything not in [scope.md](scope.md) goes here. Nothing on this list gets built in v1.
 To add something: write one line with the reason it came up. Don't start building it.
 
-## Blocked until the Student's Pass question is settled
+## Blocked until the legal/operator question is settled
 
-None of these can happen until there is a written MOM/ICA answer and your aunt's business is registered. That business, not you, owns the payment account, the domain and the database.
+None of these can happen until there is written legal clearance and the future operator's business is registered. That operator owns the payment account, the domain and the database.
 
 - Paid toolkits and Pro bundles. The schema already has `is_free` and `price_cents`, and they stay unused.
 - Hosted checkout through HitPay or Stripe. This includes webhook signature checks, duplicate-event protection, and `user_access.source = stripe / hitpay`.
@@ -18,7 +18,7 @@ None of these can happen until there is a written MOM/ICA answer and your aunt's
 
 - Admin UI for uploading or editing toolkits. v1 uses the upload script only.
 - More than one toolkit per category at launch
-- Feedback form ("what would save you time next?"), unless it is pulled into v1 (see the open questions in scope.md)
+- Feedback form ("what would save you time next?")
 - Marketing or newsletter emails to opted-in users
 - Public download counts or popularity sorting
 - Search across toolkits
