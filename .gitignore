@@ -14,6 +14,9 @@ build/
 .next/
 coverage/
 
+# Toolkit archives (never stored in this repo)
+*.zip
+
 # Logs
 *.log
 
