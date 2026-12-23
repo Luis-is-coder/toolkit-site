@@ -1,0 +1,13 @@
+#!/bin/sh
+# Runs lint and a secret scan before every commit.
+set -e
+
+npm run lint
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "gitleaks is not installed, so the secret scan can't run." >&2
+  echo "Install it with: winget install gitleaks.gitleaks (then open a new terminal)" >&2
+  exit 1
+fi
+
+gitleaks git --staged --redact --no-banner
