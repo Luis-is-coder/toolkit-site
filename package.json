@@ -21,10 +21,12 @@
     "prettier": "^3.10.3"
   },
   "scripts": {
-    "test": "jest",
+    "test": "node --env-file-if-exists=.env node_modules/jest/bin/jest.js",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "db:migrate": "node --env-file-if-exists=.env node_modules/node-pg-migrate/bin/node-pg-migrate.js up",
+    "db:rollback": "node --env-file-if-exists=.env node_modules/node-pg-migrate/bin/node-pg-migrate.js down",
+    "db:reset": "node --env-file-if-exists=.env scripts/db-reset.js",
     "prepare": "git config core.hooksPath .githooks || exit 0"
   }
 }

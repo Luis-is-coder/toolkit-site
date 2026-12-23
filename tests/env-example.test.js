@@ -4,6 +4,7 @@ const { parseEnv } = require('node:util');
 
 const REQUIRED_KEYS = [
   'DATABASE_URL',
+  'TEST_DATABASE_URL',
   'SESSION_SECRET',
   'STORAGE_ENDPOINT',
   'STORAGE_BUCKET',

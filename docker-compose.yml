@@ -11,11 +11,19 @@ services:
       - '127.0.0.1:5433:5432'
     volumes:
       - db-data:/var/lib/postgresql/data
+    configs:
+      # Postgres runs this once, when the db-data volume is first created
+      - source: create-test-db
+        target: /docker-entrypoint-initdb.d/create-test-db.sql
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U toolkit -d toolkit_site']
       interval: 5s
       timeout: 3s
       retries: 10
+
+configs:
+  create-test-db:
+    content: CREATE DATABASE toolkit_site_test;
 
 volumes:
   db-data:

@@ -39,6 +39,7 @@ src/
   middleware/     auth, CSRF, rate limits, 404 and error handlers
 public/           frontend pages and assets; never toolkit files
 migrations/       node-pg-migrate files
+scripts/          command-line scripts run through npm
 tests/            Jest + Supertest, one file per feature
 docs/             scope, schema, route list
 docs/features/    one spec per feature
@@ -87,5 +88,7 @@ Keep diffs small enough to review line by line. If the same bug beats you twice,
 | `npm test -- tests/<name>.test.js` | Run one feature's tests |
 | `npm run lint` | Run ESLint |
 | `npm run db:migrate` | Apply migrations to the database in `DATABASE_URL` |
+| `npm run db:rollback` | Undo the latest migration |
+| `npm run db:reset` | Wipe the local database and run every migration again |
 
 Run migrations and tests against the local database only, never staging or production. If a script is missing from `package.json`, say so; don't invent a replacement.
