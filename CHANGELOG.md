@@ -4,6 +4,13 @@ What changed and why, newest first. One entry per feature, matching one commit. 
 
 ## Unreleased
 
+### Catalog API (S1.3)
+
+- `GET /api/categories`, `/api/toolkits` and `/api/toolkits/:slug`.
+- An unpublished toolkit gives the same 404 as a missing one, so its name can't be guessed.
+- The tests plant a secret file path and scan every response for it, so a careless query fails CI.
+- `src/validate.js` turns `zod` errors into one message per field, which the forms show next to each input.
+
 ### Hosting plan (S1.2)
 
 - `docs/hosting.md` compares free tiers and recommends Render, Neon, Cloudflare R2 and Resend, all but email in or near Singapore.

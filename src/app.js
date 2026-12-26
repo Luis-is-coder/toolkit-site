@@ -2,6 +2,7 @@ const express = require('express');
 const helmet = require('helmet');
 const config = require('./config');
 const { requestId } = require('./middleware/request-id');
+const catalogRoutes = require('./routes/catalog');
 const { notFound, errorHandler } = require('./middleware/errors');
 
 // Builds the app without listening, so tests can use it directly.
@@ -16,6 +17,8 @@ function createApp() {
   app.get('/healthz', (_req, res) => {
     res.json({ status: 'ok' });
   });
+
+  app.use('/api', catalogRoutes);
 
   app.use(notFound);
   app.use(errorHandler);
