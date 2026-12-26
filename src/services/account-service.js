@@ -73,4 +73,30 @@ async function resendVerification(address) {
   if (rows[0]) await sendVerificationEmail(rows[0]);
 }
 
-module.exports = { signup, verifyEmail, resendVerification };
+// Checked when the email is unknown, so both cases take about as long.
+const decoyHash = passwords.hash('not a real password');
+
+async function login(address, password) {
+  const { rows } = await db.query(
+    'SELECT id, password_hash FROM users WHERE email = $1',
+    [address],
+  );
+  const hash = rows[0]?.password_hash ?? (await decoyHash);
+  const matches = await passwords.verify(hash, password);
+  if (!rows[0] || !matches) {
+    throw new AppError(401, 'Wrong email or password');
+  }
+  return rows[0].id;
+}
+
+async function getUser(id) {
+  const { rows } = await db.query(
+    `SELECT id, name, email, email_verified_at IS NOT NULL AS "emailVerified",
+            marketing_opt_in AS "marketingOptIn"
+     FROM users WHERE id = $1 AND deleted_at IS NULL`,
+    [id],
+  );
+  return rows[0] ?? null;
+}
+
+module.exports = { signup, verifyEmail, resendVerification, login, getUser };

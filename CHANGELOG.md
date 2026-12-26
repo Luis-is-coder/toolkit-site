@@ -4,6 +4,11 @@ What changed and why, newest first. One entry per feature, matching one commit. 
 
 ## Unreleased
 
+### Login and logout (S1.6)
+
+- Sessions are stored in Postgres, with a new ID on each login. Logging out deletes the row, so a copied cookie stops working.
+- `GET /api/auth/session` returns `null` for visitors, not an error, because every page asks for it.
+
 ### Email verification (S1.5)
 
 - `GET /api/auth/verify` and `POST /api/auth/resend-verification`. Only a hash of each token is stored.

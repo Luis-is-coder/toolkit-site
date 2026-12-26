@@ -42,7 +42,24 @@ async function waitForEmail(to, { after = 0 } = {}) {
 
 const tokenFrom = (mail) => /token=([\w-]+)/.exec(mail.text)[1];
 
+// Signs up a new user, verifies the email unless told not to, and logs in.
+async function createUser({ verified = true, ...changes } = {}) {
+  const client = createClient();
+  const body = signupBody(changes);
+  await client.post('/api/auth/signup', body);
+  if (verified) {
+    const token = tokenFrom(await waitForEmail(body.email));
+    await client.get(`/api/auth/verify?token=${token}`);
+  }
+  await client.post('/api/auth/login', {
+    email: body.email,
+    password: body.password,
+  });
+  return { client, email: body.email };
+}
+
 module.exports = {
+  createUser,
   PASSWORD,
   createClient,
   newEmail,

@@ -1,6 +1,8 @@
 const express = require('express');
 const { z } = require('zod');
 const accounts = require('../services/account-service');
+const { startSession, endSession } = require('../middleware/session');
+const { currentUser, publicUser } = require('../middleware/auth');
 const { parse } = require('../validate');
 
 const router = express.Router();
@@ -58,6 +60,31 @@ router.post('/resend-verification', (req, res) => {
     message: 'If that account needs verifying, a new link is on its way.',
   });
   afterResponse(req, () => accounts.resendVerification(email));
+});
+
+// No length rules here: they would only help someone guessing passwords.
+const loginBody = z.object({
+  email: emailField,
+  password: z
+    .string('Enter your password')
+    .min(1, 'Enter your password')
+    .max(1000, 'Too long'),
+});
+
+router.post('/login', async (req, res) => {
+  const { email, password } = parse(loginBody, req.body);
+  const userId = await accounts.login(email, password);
+  await startSession(req, userId);
+  res.json({ user: publicUser(await accounts.getUser(userId)) });
+});
+
+router.post('/logout', async (req, res) => {
+  await endSession(req, res);
+  res.status(204).end();
+});
+
+router.get('/session', currentUser, (req, res) => {
+  res.json({ user: publicUser(req.user) });
 });
 
 module.exports = router;

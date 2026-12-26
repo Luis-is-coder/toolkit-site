@@ -1,6 +1,7 @@
 const express = require('express');
 const helmet = require('helmet');
 const config = require('./config');
+const { createSession } = require('./middleware/session');
 const { requestId } = require('./middleware/request-id');
 const authRoutes = require('./routes/auth');
 const catalogRoutes = require('./routes/catalog');
@@ -19,6 +20,12 @@ function createApp() {
     res.json({ status: 'ok' });
   });
 
+  app.use('/api', (_req, res, next) => {
+    // API answers can depend on who is asking, so nothing may cache them.
+    res.set('Cache-Control', 'no-store');
+    next();
+  });
+  app.use('/api', createSession());
   app.use('/api/auth', authRoutes);
   app.use('/api', catalogRoutes);
 
