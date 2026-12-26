@@ -1,0 +1,39 @@
+const express = require('express');
+const { z } = require('zod');
+const accounts = require('../services/account-service');
+const { parse } = require('../validate');
+
+const router = express.Router();
+
+const emailField = z
+  .string('Enter your email')
+  .trim()
+  .toLowerCase()
+  .max(254, 'Enter a valid email')
+  .pipe(z.email('Enter a valid email'));
+
+const newPassword = z
+  .string('Enter a password')
+  .min(10, 'Use at least 10 characters')
+  .max(128, 'Use at most 128 characters');
+
+const signupBody = z.object({
+  name: z
+    .string('Enter your name')
+    .trim()
+    .min(1, 'Enter your name')
+    .max(100, 'Use at most 100 characters')
+    .regex(/^\P{Cc}*$/u, 'Remove the special characters'),
+  email: emailField,
+  password: newPassword,
+  marketingOptIn: z.boolean('Must be true or false').default(false),
+});
+
+router.post('/signup', async (req, res) => {
+  await accounts.signup(parse(signupBody, req.body));
+  res.status(201).json({
+    message: 'Account created. Check your email for a link to verify it.',
+  });
+});
+
+module.exports = router;

@@ -2,6 +2,7 @@ const express = require('express');
 const helmet = require('helmet');
 const config = require('./config');
 const { requestId } = require('./middleware/request-id');
+const authRoutes = require('./routes/auth');
 const catalogRoutes = require('./routes/catalog');
 const { notFound, errorHandler } = require('./middleware/errors');
 
@@ -18,6 +19,7 @@ function createApp() {
     res.json({ status: 'ok' });
   });
 
+  app.use('/api/auth', authRoutes);
   app.use('/api', catalogRoutes);
 
   app.use(notFound);

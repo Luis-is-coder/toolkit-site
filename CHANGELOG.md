@@ -4,6 +4,13 @@ What changed and why, newest first. One entry per feature, matching one commit. 
 
 ## Unreleased
 
+### Signup and consent (S1.4)
+
+- `POST /api/auth/signup`, with argon2id hashing, consent logging and a verification email through Resend.
+- `src/db.js` still exposes only `query()`. The user and consent rows are saved together by writing both in one SQL statement, so transactions aren't needed.
+- With the fake email key from `.env.example`, emails are printed in the terminal, so the whole flow works locally without an account.
+- Tests replace `fetch` with a fake, so they never contact a real service.
+
 ### Catalog API (S1.3)
 
 - `GET /api/categories`, `/api/toolkits` and `/api/toolkits/:slug`.
