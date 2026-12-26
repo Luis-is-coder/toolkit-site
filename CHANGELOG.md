@@ -1,10 +1,16 @@
 # Changelog
 
-What changed and why, newest first. One entry per feature, matching one commit and one branch.
+What changed and why, newest first. One entry per feature, matching one commit. Choices are explained in [DECISIONS.md](DECISIONS.md); anything waiting on the owner is in [BLOCKED.md](BLOCKED.md).
 
 ## Unreleased
 
-### App skeleton (S1.1), `feature/skeleton`
+### Hosting plan (S1.2)
+
+- `docs/hosting.md` compares free tiers and recommends Render, Neon, Cloudflare R2 and Resend, all but email in or near Singapore.
+- `render.yaml` describes the staging service, with migrations as part of each deploy. Nothing is deployed: that needs the owner's accounts.
+- The number of proxies to trust is a setting (`TRUST_PROXY_HOPS`), because a wrong value would make rate limits count every visitor as one.
+
+### App skeleton (S1.1)
 
 - Express app with security headers, a body size limit, a central error handler, JSON 404s and `/healthz`.
 - `src/config.js` now checks every variable at startup, so a wrong setup fails at deploy time and not on a user's first request.
@@ -13,7 +19,7 @@ What changed and why, newest first. One entry per feature, matching one commit a
 - `.env.example` uses Cloudflare's public test keys, so the CAPTCHA works locally without an account.
 - Installed the packages named in the session prompts: `express`, `helmet`, `zod`, `argon2`, `express-session`, `connect-pg-simple`, `express-rate-limit` and `supertest`. All are MIT.
 
-### Specs for backend features 1 to 4 (S0.8), `docs/feature-specs`
+### Specs for backend features 1 to 4 (S0.8)
 
 - Added specs for the skeleton, catalog, signup and email verification.
 - **Added to the plan: resending the verification email.** Links expire after 60 minutes and a second signup gives `409`, so without it a slow user could never get in. It counts as part of the email verification feature in `docs/scope.md`.

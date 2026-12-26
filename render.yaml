@@ -1,0 +1,38 @@
+# Staging on Render's free plan. See docs/hosting.md.
+# "sync: false" means Render asks for the value; secrets never go in this file.
+services:
+  - type: web
+    name: toolkit-site-staging
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm ci && npm run db:migrate
+    startCommand: npm start
+    healthCheckPath: /healthz
+    # Deploy by hand, so merging to main never changes staging by surprise.
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: SESSION_SECRET
+        sync: false
+      - key: SITE_URL
+        sync: false
+      - key: STORAGE_ENDPOINT
+        sync: false
+      - key: STORAGE_BUCKET
+        sync: false
+      - key: STORAGE_KEY
+        sync: false
+      - key: STORAGE_SECRET
+        sync: false
+      - key: EMAIL_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: CAPTCHA_SITE_KEY
+        sync: false
+      - key: CAPTCHA_SECRET
+        sync: false

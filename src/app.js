@@ -1,11 +1,13 @@
 const express = require('express');
 const helmet = require('helmet');
+const config = require('./config');
 const { requestId } = require('./middleware/request-id');
 const { notFound, errorHandler } = require('./middleware/errors');
 
 // Builds the app without listening, so tests can use it directly.
 function createApp() {
   const app = express();
+  app.set('trust proxy', config.trustProxyHops);
 
   app.use(requestId);
   app.use(helmet());

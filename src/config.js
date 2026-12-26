@@ -12,6 +12,10 @@ const isProduction = process.env.NODE_ENV === 'production';
 const config = {
   isProduction,
   port: Number(process.env.PORT || 3000),
+  // How many proxies in front of the app to trust for the visitor's address.
+  trustProxyHops: Number(
+    process.env.TRUST_PROXY_HOPS || (isProduction ? 1 : 0),
+  ),
   databaseUrl: required(isTest ? 'TEST_DATABASE_URL' : 'DATABASE_URL'),
   sessionSecret: required('SESSION_SECRET'),
   // Origin only: no path and no trailing slash.
