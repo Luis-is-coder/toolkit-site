@@ -14,6 +14,14 @@ function rejectVisitors(req, _res, next) {
   next(req.user ? undefined : new AppError(401, 'Please log in first'));
 }
 
+function rejectUnverified(req, _res, next) {
+  next(
+    req.user.emailVerified
+      ? undefined
+      : new AppError(403, 'Please verify your email first'),
+  );
+}
+
 // The only user data that is ever sent to the browser.
 function publicUser(user) {
   if (!user) return null;
@@ -24,5 +32,6 @@ function publicUser(user) {
 module.exports = {
   currentUser,
   requireUser: [currentUser, rejectVisitors],
+  requireVerifiedUser: [currentUser, rejectVisitors, rejectUnverified],
   publicUser,
 };

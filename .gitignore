@@ -17,6 +17,9 @@ coverage/
 # Toolkit archives (never stored in this repo)
 *.zip
 
+# Files saved by the local storage stand-in
+.dev-storage/
+
 # Logs
 *.log
 

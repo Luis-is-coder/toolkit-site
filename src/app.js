@@ -2,6 +2,8 @@ const express = require('express');
 const helmet = require('helmet');
 const config = require('./config');
 const { createSession } = require('./middleware/session');
+const { createDownloadRoutes } = require('./routes/downloads');
+const devStorage = require('./routes/dev-storage');
 const { requireSameOrigin } = require('./middleware/csrf');
 const { createLimits } = require('./middleware/rate-limit');
 const { requestId } = require('./middleware/request-id');
@@ -17,6 +19,13 @@ function createApp() {
 
   app.use(requestId);
   app.use(helmet());
+  // Before the JSON parser, because uploads here are plain files.
+  if (
+    !config.isProduction &&
+    config.storage.endpoint === `${config.siteUrl}/dev-storage`
+  ) {
+    app.use('/dev-storage', devStorage);
+  }
   app.use(express.json({ limit: '20kb' }));
 
   app.get('/healthz', (_req, res) => {
@@ -31,6 +40,7 @@ function createApp() {
   app.use('/api', limits.api, requireSameOrigin, createSession());
   app.use('/api/auth', createAuthRoutes(limits));
   app.use('/api', catalogRoutes);
+  app.use('/api', createDownloadRoutes(limits));
 
   app.use(notFound);
   app.use(errorHandler);

@@ -4,6 +4,12 @@ What changed and why, newest first. One entry per feature, matching one commit. 
 
 ## Unreleased
 
+### Gated downloads (S2.1)
+
+- `POST /api/toolkits/:slug/download` for verified users, with a signed link that lasts 5 minutes.
+- The link signing (AWS Signature V4) is about 50 lines in `src/services/storage-service.js`, checked against AWS's published example. The official SDK would add dozens of packages for this one function.
+- Locally, the app can act as its own storage provider, so downloads work without an account.
+
 ### Rate limits, CAPTCHA and CSRF (S1.8)
 
 - Limits on login, signup and email links; Turnstile on signup; and an `Origin` check on every request that changes something.

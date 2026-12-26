@@ -20,6 +20,7 @@ const createLimits = () => ({
   login: limit(5, MINUTE),
   signup: limit(10, 60 * MINUTE),
   emailLink: limit(5, 15 * MINUTE),
+  download: limit(20, MINUTE),
   resetConfirm: limit(10, 15 * MINUTE),
 });
 
