@@ -46,4 +46,31 @@ async function signup({ name, email: address, password, marketingOptIn }) {
   }
 }
 
-module.exports = { signup, sendVerificationEmail };
+async function verifyEmail(token) {
+  // One statement, so a token can't be used twice by two clicks at once.
+  const { rowCount } = await db.query(
+    `WITH used AS (
+       UPDATE auth_tokens SET used_at = now()
+       WHERE token_hash = $1 AND purpose = 'verify_email'
+         AND used_at IS NULL AND expires_at > now()
+       RETURNING user_id
+     )
+     UPDATE users SET email_verified_at = coalesce(email_verified_at, now())
+     FROM used WHERE users.id = used.user_id`,
+    [tokens.hash(token)],
+  );
+  if (!rowCount) {
+    throw new AppError(400, 'This link has expired or was already used');
+  }
+}
+
+async function resendVerification(address) {
+  const { rows } = await db.query(
+    `SELECT id, name, email FROM users
+     WHERE email = $1 AND email_verified_at IS NULL`,
+    [address],
+  );
+  if (rows[0]) await sendVerificationEmail(rows[0]);
+}
+
+module.exports = { signup, verifyEmail, resendVerification };

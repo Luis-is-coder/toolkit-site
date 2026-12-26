@@ -4,6 +4,11 @@ What changed and why, newest first. One entry per feature, matching one commit. 
 
 ## Unreleased
 
+### Email verification (S1.5)
+
+- `GET /api/auth/verify` and `POST /api/auth/resend-verification`. Only a hash of each token is stored.
+- Resending answers before it looks up the account, so neither the message nor the timing shows whether an email is registered.
+
 ### Signup and consent (S1.4)
 
 - `POST /api/auth/signup`, with argon2id hashing, consent logging and a verification email through Resend.

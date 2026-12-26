@@ -5,6 +5,14 @@ const { parse } = require('../validate');
 
 const router = express.Router();
 
+// Does the work after answering, so the response time can't reveal whether an
+// account exists. Errors are logged, because there's no request left to fail.
+function afterResponse(req, work) {
+  work().catch((err) => {
+    console.error(`[${req.id}] ${req.path} failed:`, err.message);
+  });
+}
+
 const emailField = z
   .string('Enter your email')
   .trim()
@@ -34,6 +42,22 @@ router.post('/signup', async (req, res) => {
   res.status(201).json({
     message: 'Account created. Check your email for a link to verify it.',
   });
+});
+
+const tokenField = z.string('Missing token').min(1, 'Missing token').max(200);
+
+router.get('/verify', async (req, res) => {
+  const { token } = parse(z.object({ token: tokenField }), req.query);
+  await accounts.verifyEmail(token);
+  res.json({ message: 'Your email is verified.' });
+});
+
+router.post('/resend-verification', (req, res) => {
+  const { email } = parse(z.object({ email: emailField }), req.body);
+  res.json({
+    message: 'If that account needs verifying, a new link is on its way.',
+  });
+  afterResponse(req, () => accounts.resendVerification(email));
 });
 
 module.exports = router;
