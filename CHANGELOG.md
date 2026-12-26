@@ -4,6 +4,12 @@ What changed and why, newest first. One entry per feature, matching one commit. 
 
 ## Unreleased
 
+### Rate limits, CAPTCHA and CSRF (S1.8)
+
+- Limits on login, signup and email links; Turnstile on signup; and an `Origin` check on every request that changes something.
+- Chose the `Origin` check over CSRF tokens. The reasons are in `docs/features/abuse-protection.md`.
+- Signup fails closed: if Cloudflare can't confirm the visitor is human, no account is made.
+
 ### Password reset (S1.7)
 
 - `POST /api/auth/password-reset` and `/confirm`. A reset ends all of the user's sessions, in the same SQL statement that changes the password.

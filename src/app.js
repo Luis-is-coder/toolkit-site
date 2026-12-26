@@ -2,14 +2,17 @@ const express = require('express');
 const helmet = require('helmet');
 const config = require('./config');
 const { createSession } = require('./middleware/session');
+const { requireSameOrigin } = require('./middleware/csrf');
+const { createLimits } = require('./middleware/rate-limit');
 const { requestId } = require('./middleware/request-id');
-const authRoutes = require('./routes/auth');
+const { createAuthRoutes } = require('./routes/auth');
 const catalogRoutes = require('./routes/catalog');
 const { notFound, errorHandler } = require('./middleware/errors');
 
 // Builds the app without listening, so tests can use it directly.
 function createApp() {
   const app = express();
+  const limits = createLimits();
   app.set('trust proxy', config.trustProxyHops);
 
   app.use(requestId);
@@ -25,8 +28,8 @@ function createApp() {
     res.set('Cache-Control', 'no-store');
     next();
   });
-  app.use('/api', createSession());
-  app.use('/api/auth', authRoutes);
+  app.use('/api', limits.api, requireSameOrigin, createSession());
+  app.use('/api/auth', createAuthRoutes(limits));
   app.use('/api', catalogRoutes);
 
   app.use(notFound);

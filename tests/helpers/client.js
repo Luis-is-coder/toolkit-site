@@ -27,6 +27,7 @@ const signupBody = (changes) => ({
   email: newEmail(),
   password: PASSWORD,
   marketingOptIn: false,
+  captchaToken: 'human',
   ...changes,
 });
 
