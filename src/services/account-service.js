@@ -130,7 +130,25 @@ async function resetPassword(token, password) {
   if (!rowCount) throw new AppError(400, INVALID_LINK);
 }
 
+// Erases personal data now. scripts/cleanup.js removes the empty row later.
+async function deleteAccount(id) {
+  await db.query(
+    `WITH tokens AS (
+       DELETE FROM auth_tokens WHERE user_id = $1
+     ), ended AS (
+       DELETE FROM sessions WHERE sess ->> 'userId' = $1::integer::text
+     )
+     UPDATE users SET
+       deleted_at = now(), name = NULL, email = NULL, password_hash = NULL,
+       email_verified_at = NULL,
+       marketing_opt_in = false, marketing_opt_in_at = NULL
+     WHERE id = $1::integer AND deleted_at IS NULL`,
+    [id],
+  );
+}
+
 module.exports = {
+  deleteAccount,
   signup,
   verifyEmail,
   resendVerification,

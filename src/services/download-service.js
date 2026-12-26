@@ -30,4 +30,19 @@ async function createDownload(userId, slug) {
   };
 }
 
-module.exports = { createDownload };
+async function listDownloads(userId) {
+  const { rows } = await db.query(
+    `SELECT t.title, CASE WHEN t.is_published THEN t.slug END AS slug,
+            v.version, e.created_at AS "downloadedAt"
+     FROM download_events e
+     JOIN toolkit_versions v ON v.id = e.toolkit_version_id
+     JOIN toolkits t ON t.id = v.toolkit_id
+     WHERE e.user_id = $1
+     ORDER BY e.created_at DESC, e.id DESC
+     LIMIT 100`,
+    [userId],
+  );
+  return rows;
+}
+
+module.exports = { createDownload, listDownloads };

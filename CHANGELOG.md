@@ -4,6 +4,12 @@ What changed and why, newest first. One entry per feature, matching one commit. 
 
 ## Unreleased
 
+### Account, unsubscribe and clean-up (S2.2)
+
+- `/api/me` (view, change marketing choice, delete account), `/api/me/downloads` and `/api/unsubscribe`.
+- `npm run db:cleanup` does the weekly removal of unverified and deleted accounts.
+- The feedback form from this session was left out, because `docs/later.md` moved it out of v1.
+
 ### Gated downloads (S2.1)
 
 - `POST /api/toolkits/:slug/download` for verified users, with a signed link that lasts 5 minutes.

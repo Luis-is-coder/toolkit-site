@@ -35,6 +35,7 @@
     "db:migrate": "node --env-file-if-exists=.env node_modules/node-pg-migrate/bin/node-pg-migrate.js up",
     "db:rollback": "node --env-file-if-exists=.env node_modules/node-pg-migrate/bin/node-pg-migrate.js down",
     "db:reset": "node --env-file-if-exists=.env scripts/db-reset.js",
+    "db:cleanup": "node --env-file-if-exists=.env scripts/cleanup.js",
     "prepare": "git config core.hooksPath .githooks || exit 0",
     "start": "node src/server.js",
     "dev": "node --watch --env-file=.env src/server.js"

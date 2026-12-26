@@ -3,6 +3,7 @@ const helmet = require('helmet');
 const config = require('./config');
 const { createSession } = require('./middleware/session');
 const { createDownloadRoutes } = require('./routes/downloads');
+const meRoutes = require('./routes/me');
 const devStorage = require('./routes/dev-storage');
 const { requireSameOrigin } = require('./middleware/csrf');
 const { createLimits } = require('./middleware/rate-limit');
@@ -41,6 +42,7 @@ function createApp() {
   app.use('/api/auth', createAuthRoutes(limits));
   app.use('/api', catalogRoutes);
   app.use('/api', createDownloadRoutes(limits));
+  app.use('/api', meRoutes);
 
   app.use(notFound);
   app.use(errorHandler);

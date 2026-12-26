@@ -92,6 +92,7 @@ Keep diffs small enough to review line by line. If the same bug beats you twice,
 | `npm run lint` | Run ESLint |
 | `npm run db:migrate` | Apply migrations to the database in `DATABASE_URL` |
 | `npm run db:rollback` | Undo the latest migration |
+| `npm run db:cleanup` | Remove old unverified and deleted accounts, and expired tokens and sessions |
 | `npm run db:reset` | Wipe the local database and run every migration again |
 
 Run migrations and tests against the local database only, never staging or production. If a script is missing from `package.json`, say so; don't invent a replacement.
