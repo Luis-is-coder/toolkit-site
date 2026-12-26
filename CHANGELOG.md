@@ -4,6 +4,15 @@ What changed and why, newest first. One entry per feature, matching one commit a
 
 ## Unreleased
 
+### App skeleton (S1.1), `feature/skeleton`
+
+- Express app with security headers, a body size limit, a central error handler, JSON 404s and `/healthz`.
+- `src/config.js` now checks every variable at startup, so a wrong setup fails at deploy time and not on a user's first request.
+- `npm run dev` uses Node's own `--watch` and `--env-file`, so `nodemon` and `dotenv` aren't needed.
+- Each test run rebuilds the test database, so old rows can't affect results.
+- `.env.example` uses Cloudflare's public test keys, so the CAPTCHA works locally without an account.
+- Installed the packages named in the session prompts: `express`, `helmet`, `zod`, `argon2`, `express-session`, `connect-pg-simple`, `express-rate-limit` and `supertest`. All are MIT.
+
 ### Specs for backend features 1 to 4 (S0.8), `docs/feature-specs`
 
 - Added specs for the skeleton, catalog, signup and email verification.

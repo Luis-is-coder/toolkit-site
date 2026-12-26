@@ -1,0 +1,23 @@
+const express = require('express');
+const helmet = require('helmet');
+const { requestId } = require('./middleware/request-id');
+const { notFound, errorHandler } = require('./middleware/errors');
+
+// Builds the app without listening, so tests can use it directly.
+function createApp() {
+  const app = express();
+
+  app.use(requestId);
+  app.use(helmet());
+  app.use(express.json({ limit: '20kb' }));
+
+  app.get('/healthz', (_req, res) => {
+    res.json({ status: 'ok' });
+  });
+
+  app.use(notFound);
+  app.use(errorHandler);
+  return app;
+}
+
+module.exports = { createApp };

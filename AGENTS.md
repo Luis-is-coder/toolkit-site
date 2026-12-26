@@ -34,6 +34,7 @@ src/
   server.js       starts the app
   config.js       only place that reads process.env; crashes on a missing variable
   db.js           db.query(text, params) wrapper around pg
+  errors.js       AppError: an error that is safe to show to the client
   routes/         HTTP only: validate input, call a service, send the response
   services/       business logic and SQL
   middleware/     auth, CSRF, rate limits, 404 and error handlers
@@ -84,6 +85,8 @@ Keep diffs small enough to review line by line. If the same bug beats you twice,
 | Command | What it does |
 | --- | --- |
 | `npm ci` | Install the exact versions in the lockfile |
+| `npm run dev` | Start the site locally and restart on changes (reads `.env`) |
+| `npm start` | Start the site the way a host does (no `.env`) |
 | `npm test` | Run all tests |
 | `npm test -- tests/<name>.test.js` | Run one feature's tests |
 | `npm run lint` | Run ESLint |
