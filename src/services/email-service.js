@@ -61,4 +61,15 @@ function sendVerification(user, token) {
   });
 }
 
-module.exports = { sendVerification };
+function sendPasswordReset(user, token) {
+  return sendLink({
+    user,
+    subject: 'Reset your password',
+    intro: 'Use this link to choose a new password.',
+    button: 'Choose a new password',
+    url: `${config.siteUrl}/reset-password?token=${token}`,
+    note: `This link works once and expires in ${LIFETIME_MINUTES.reset_password} minutes. If you didn't ask for it, ignore this email and your password stays the same.`,
+  });
+}
+
+module.exports = { sendVerification, sendPasswordReset };

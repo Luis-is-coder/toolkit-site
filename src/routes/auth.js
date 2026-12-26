@@ -62,6 +62,23 @@ router.post('/resend-verification', (req, res) => {
   afterResponse(req, () => accounts.resendVerification(email));
 });
 
+router.post('/password-reset', (req, res) => {
+  const { email } = parse(z.object({ email: emailField }), req.body);
+  res.json({
+    message: 'If that account exists, a reset link is on its way.',
+  });
+  afterResponse(req, () => accounts.requestPasswordReset(email));
+});
+
+router.post('/password-reset/confirm', async (req, res) => {
+  const { token, password } = parse(
+    z.object({ token: tokenField, password: newPassword }),
+    req.body,
+  );
+  await accounts.resetPassword(token, password);
+  res.json({ message: 'Your password is changed. You can log in now.' });
+});
+
 // No length rules here: they would only help someone guessing passwords.
 const loginBody = z.object({
   email: emailField,

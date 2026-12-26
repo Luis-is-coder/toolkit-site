@@ -6,6 +6,7 @@ const tokens = require('./token-service');
 const email = require('./email-service');
 
 const UNIQUE_VIOLATION = '23505';
+const INVALID_LINK = 'This link has expired or was already used';
 
 async function sendVerificationEmail(user) {
   const token = await tokens.issue(user.id, 'verify_email');
@@ -60,7 +61,7 @@ async function verifyEmail(token) {
     [tokens.hash(token)],
   );
   if (!rowCount) {
-    throw new AppError(400, 'This link has expired or was already used');
+    throw new AppError(400, INVALID_LINK);
   }
 }
 
@@ -99,4 +100,42 @@ async function getUser(id) {
   return rows[0] ?? null;
 }
 
-module.exports = { signup, verifyEmail, resendVerification, login, getUser };
+async function requestPasswordReset(address) {
+  const { rows } = await db.query(
+    'SELECT id, name, email FROM users WHERE email = $1',
+    [address],
+  );
+  if (!rows[0]) return;
+  const token = await tokens.issue(rows[0].id, 'reset_password');
+  if (token) await email.sendPasswordReset(rows[0], token);
+}
+
+async function resetPassword(token, password) {
+  const passwordHash = await passwords.hash(password);
+  // One statement: use the token, change the password, end every session.
+  const { rowCount } = await db.query(
+    `WITH used AS (
+       UPDATE auth_tokens SET used_at = now()
+       WHERE token_hash = $1 AND purpose = 'reset_password'
+         AND used_at IS NULL AND expires_at > now()
+       RETURNING user_id
+     ), ended AS (
+       DELETE FROM sessions
+       WHERE sess ->> 'userId' IN (SELECT user_id::text FROM used)
+     )
+     UPDATE users SET password_hash = $2
+     FROM used WHERE users.id = used.user_id`,
+    [tokens.hash(token), passwordHash],
+  );
+  if (!rowCount) throw new AppError(400, INVALID_LINK);
+}
+
+module.exports = {
+  signup,
+  verifyEmail,
+  resendVerification,
+  login,
+  getUser,
+  requestPasswordReset,
+  resetPassword,
+};

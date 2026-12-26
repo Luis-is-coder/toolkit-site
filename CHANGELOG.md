@@ -4,6 +4,11 @@ What changed and why, newest first. One entry per feature, matching one commit. 
 
 ## Unreleased
 
+### Password reset (S1.7)
+
+- `POST /api/auth/password-reset` and `/confirm`. A reset ends all of the user's sessions, in the same SQL statement that changes the password.
+- The answer to a reset request is the same, and just as fast, for unknown emails.
+
 ### Login and logout (S1.6)
 
 - Sessions are stored in Postgres, with a new ID on each login. Logging out deletes the row, so a copied cookie stops working.
