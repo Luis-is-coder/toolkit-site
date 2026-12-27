@@ -380,6 +380,10 @@ a {
   margin: 0 0 0.7rem;
 }
 
+.action {
+  min-height: 2.8rem;
+}
+
 .tag .button {
   width: 100%;
 }

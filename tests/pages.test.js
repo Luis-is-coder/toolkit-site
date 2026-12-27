@@ -77,6 +77,9 @@ describe('category and toolkit pages', () => {
     expect(res.text).not.toContain('<script>alert');
     expect(res.text).not.toContain('secret-path');
 
+    expect(res.text).toContain('2 KB');
+    expect(res.text).toContain('# Test toolkit');
+
     const page = await open(`/categories/${category.slug}`);
     expect(page.text).toContain('Test category');
   });

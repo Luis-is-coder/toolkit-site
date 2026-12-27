@@ -6,26 +6,46 @@
   </div>
   <aside class="tag" aria-label="Download and details">
     <p class="passed">Passed its tests</p>
-    <dl id="facts"></dl>
-    <div id="action"></div>
+    <dl>
+      <dt>Version</dt>
+      <dd>{{version}}</dd>
+      <dt>Tested with</dt>
+      <dd>{{testedWith}}</dd>
+      <dt>Tested on</dt>
+      <dd>{{testedOn}}</dd>
+      <dt>Licence</dt>
+      <dd>{{licence}}</dd>
+      <dt>Size</dt>
+      <dd>{{size}}</dd>
+      <dt>SHA-256 checksum</dt>
+      <dd class="hash">{{sha256}}</dd>
+    </dl>
+    <div class="action" id="action"></div>
     <p id="notice" role="status" hidden></p>
   </aside>
   <div class="toolkit-details">
     <section class="section">
       <h2>Test result</h2>
-      <div id="proof"></div>
+      <img
+        class="proof"
+        src="{{screenshotUrl}}"
+        alt="Output of the test run for {{heading}} {{version}}"
+        width="1200"
+        height="675"
+        loading="lazy"
+      />
     </section>
     <section class="section">
       <h2>README</h2>
-      <pre id="readme"></pre>
+      <pre>{{readme}}</pre>
     </section>
     <section class="section">
       <h2>Files inside</h2>
-      <pre id="file-tree"></pre>
+      <pre>{{fileTree}}</pre>
     </section>
     <section class="section">
       <h2>Changes in this version</h2>
-      <pre id="changelog"></pre>
+      <pre>{{changelog}}</pre>
     </section>
   </div>
 </div>

@@ -1,5 +1,5 @@
 import { api, getUser } from './api.js';
-import { $, el, formatDate, formatSize, showNotice } from './dom.js';
+import { $, el, showNotice } from './dom.js';
 
 const slug = location.pathname.split('/').pop();
 const action = $('#action');
@@ -46,42 +46,8 @@ function drawAction(user) {
   }
 }
 
-function drawToolkit(toolkit) {
-  const facts = [
-    ['Version', toolkit.version],
-    ['Tested with', toolkit.testedWith],
-    ['Tested on', formatDate(toolkit.testedAt)],
-    ['Licence', toolkit.licence],
-    ['Size', formatSize(toolkit.sizeBytes)],
-  ];
-  $('#facts').replaceChildren(
-    ...facts.flatMap(([name, value]) => [
-      el('dt', { textContent: name }),
-      el('dd', { textContent: value }),
-    ]),
-    el('dt', { textContent: 'SHA-256 checksum' }),
-    el('dd', { className: 'hash', textContent: toolkit.sha256 }),
-  );
-  $('#proof').replaceChildren(
-    el('img', {
-      className: 'proof',
-      src: toolkit.screenshotUrl,
-      alt: `Result of testing ${toolkit.title} ${toolkit.version}`,
-      loading: 'lazy',
-    }),
-  );
-  $('#readme').textContent = toolkit.readme;
-  $('#file-tree').textContent = toolkit.fileTree;
-  $('#changelog').textContent = toolkit.changelog || 'First version.';
-}
-
 try {
-  const [{ toolkit }, user] = await Promise.all([
-    api('GET', `/toolkits/${slug}`),
-    getUser(),
-  ]);
-  drawToolkit(toolkit);
-  drawAction(user);
+  drawAction(await getUser());
 } catch (err) {
   showNotice($('#notice'), err.message);
 }

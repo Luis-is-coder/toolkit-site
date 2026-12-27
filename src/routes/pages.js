@@ -75,6 +75,19 @@ for (const [address, { view, ...details }] of Object.entries(PAGES)) {
   router.get(address, (_req, res) => res.send(html));
 }
 
+const formatDate = (date) =>
+  date.toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+
+const formatSize = (bytes) =>
+  bytes < 1024 * 1024
+    ? `${Math.max(1, Math.round(bytes / 1024))} KB`
+    : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+
 // An address that isn't a valid slug can't exist, so it's a 404, not a 400.
 function slugFrom(req) {
   const result = slug.safeParse(req.params.slug);
@@ -102,13 +115,13 @@ router.get('/toolkits/:slug', async (req, res) => {
   const toolkit = await catalog.getToolkit(slugFrom(req));
   res.send(
     render('toolkit', {
-      title: toolkit.title,
+      ...toolkit,
       description: toolkit.summary,
       scripts: ['toolkit'],
       heading: toolkit.title,
-      summary: toolkit.summary,
-      category: toolkit.category,
-      categoryTitle: toolkit.categoryTitle,
+      testedOn: formatDate(toolkit.testedAt),
+      size: formatSize(toolkit.sizeBytes),
+      changelog: toolkit.changelog || 'First version.',
     }),
   );
 });

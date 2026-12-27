@@ -1,6 +1,6 @@
 # Feature: web pages
 
-- **Browse:** `/`, `/categories/:slug`, `/toolkits/:slug`. The server writes the title, summary and page description into the HTML, so links preview properly. An unknown category or toolkit gives a real `404` page.
+- **Browse:** `/`, `/categories/:slug`, `/toolkits/:slug`. The server writes the text of category and toolkit pages into the HTML, so links preview properly and nothing jumps while loading. An unknown category or toolkit gives a real `404` page.
 - **Accounts:** `/signup`, `/check-email`, `/verify-email`, `/login`, `/forgot-password`, `/reset-password`, `/account`, `/unsubscribe`.
 - **Legal:** `/privacy`, `/terms`, `/contact`. When the Privacy Policy changes, raise `POLICY_VERSION` in `src/constants.js`.
 - **The download button has three states:** "Sign up to download" (logged out), "Verify your email" (not verified) and "Download". The server checks again on every download.
