@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+<rect width="1200" height="675" fill="#16283a"/>
+<g font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="18">
+<text x="32" y="44" fill="#f5b700" font-weight="bold">email-error-kit 1.0, tested 2026-12-27</text>
+<text x="32" y="92" fill="#e4ebf1" xml:space="preserve">$ sh verify/run.sh   (node:24-alpine)</text>
+<text x="32" y="115" fill="#e4ebf1" xml:space="preserve">* glycin loaders got split into their individual subpackages.</text>
+<text x="32" y="138" fill="#e4ebf1" xml:space="preserve">  * By default, only glycin-image-rs &amp; glycin-svg are installed.</text>
+<text x="32" y="161" fill="#e4ebf1" xml:space="preserve">  * Additional loader subpackages are glycin-heif, glycin-jxl &amp; glycin-raw.</text>
+<text x="32" y="184" fill="#e4ebf1" xml:space="preserve">  * </text>
+<text x="32" y="207" fill="#e4ebf1" xml:space="preserve">  * To install all available loaders, install glycin-loaders-all.</text>
+<text x="32" y="230" fill="#e4ebf1" xml:space="preserve">  * </text>
+<text x="32" y="253" fill="#e4ebf1" xml:space="preserve">  * Also the glycin-thumbnailer got subpackaged and isn't installed by default.</text>
+<text x="32" y="276" fill="#e4ebf1" xml:space="preserve">Built 4 emails</text>
+<text x="32" y="299" fill="#8fdcae" xml:space="preserve">PASS the HTML emails match their MJML sources</text>
+<text x="32" y="322" fill="#8fdcae" xml:space="preserve">PASS all emails and pages are valid HTML</text>
+<text x="32" y="345" fill="#8fdcae" xml:space="preserve">PASS the error pages need no other files</text>
+<text x="32" y="368" fill="#8fdcae" xml:space="preserve">PASS 404.html in light mode: accessibility 100</text>
+<text x="32" y="391" fill="#8fdcae" xml:space="preserve">PASS 500.html in light mode: accessibility 100</text>
+<text x="32" y="414" fill="#8fdcae" xml:space="preserve">PASS maintenance.html in light mode: accessibility 100</text>
+<text x="32" y="437" fill="#8fdcae" xml:space="preserve">PASS 404.html in dark mode: accessibility 100</text>
+<text x="32" y="460" fill="#8fdcae" xml:space="preserve">PASS 500.html in dark mode: accessibility 100</text>
+<text x="32" y="483" fill="#8fdcae" xml:space="preserve">PASS maintenance.html in dark mode: accessibility 100</text>
+</g>
+</svg>

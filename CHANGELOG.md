@@ -4,6 +4,13 @@ What changed and why, newest first. One entry per feature, matching one commit. 
 
 ## Unreleased
 
+### README, launch runbook and weekly clean-up (S4)
+
+- `README.md` explains the structure and how to run the site.
+- `docs/launch.md` has the production setup, launch order and rollback steps.
+- A weekly job runs the account clean-up. It does nothing until its secret is set.
+- Added the test-result pictures of the seven toolkits.
+
 ### Security review of the backend (S2.5)
 
 - Fixed: a session now really ends after 7 days. Before, each request extended it, so a stolen cookie could work forever.

@@ -1,0 +1,39 @@
+name: Weekly clean-up
+
+# Removes old unverified and deleted accounts, as the Privacy Policy promises.
+# The log is public, so the script prints counts only.
+on:
+  schedule:
+    - cron: '0 19 * * 0' # Monday 03:00 in Singapore
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DATABASE_URL: ${{ secrets.CLEANUP_DATABASE_URL }}
+    steps:
+      - id: ready
+        run: |
+          if [ -n "$DATABASE_URL" ]; then
+            echo "yes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Nothing cleaned. Set the secret CLEANUP_DATABASE_URL first."
+          fi
+      - if: steps.ready.outputs.yes == 'true'
+        uses: actions/checkout@v7
+      - if: steps.ready.outputs.yes == 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - if: steps.ready.outputs.yes == 'true'
+        run: npm ci --omit=dev
+      # The example file only fills in settings this script doesn't use. It
+      # can't replace DATABASE_URL, because that one is already set.
+      - if: steps.ready.outputs.yes == 'true'
+        run: node --env-file=.env.example scripts/cleanup.js

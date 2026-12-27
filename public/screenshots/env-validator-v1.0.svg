@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+<rect width="1200" height="675" fill="#16283a"/>
+<g font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="18">
+<text x="32" y="44" fill="#f5b700" font-weight="bold">env-validator 1.0, tested 2026-12-27</text>
+<text x="32" y="92" fill="#e4ebf1" xml:space="preserve">(56 earlier lines not shown)</text>
+<text x="32" y="115" fill="#8fdcae" xml:space="preserve">    ✓ 0 when all is well (2 ms)</text>
+<text x="32" y="138" fill="#8fdcae" xml:space="preserve">    ✓ 1 with a list of problems (1 ms)</text>
+<text x="32" y="161" fill="#8fdcae" xml:space="preserve">    ✓ --strict fails on extra keys (2 ms)</text>
+<text x="32" y="184" fill="#8fdcae" xml:space="preserve">    ✓ --optional can be repeated (1 ms)</text>
+<text x="32" y="207" fill="#8fdcae" xml:space="preserve">    ✓ 2 for a wrong option or a missing file (1 ms)</text>
+<text x="32" y="230" fill="#8fdcae" xml:space="preserve">    ✓ --help explains the options (3 ms)</text>
+<text x="32" y="253" fill="#8fdcae" xml:space="preserve">    ✓ the real command sets the exit code (74 ms)</text>
+<text x="32" y="276" fill="#e4ebf1" xml:space="preserve">----------|---------|----------|---------|---------|-------------------</text>
+<text x="32" y="299" fill="#e4ebf1" xml:space="preserve">File      | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s </text>
+<text x="32" y="322" fill="#e4ebf1" xml:space="preserve">----------|---------|----------|---------|---------|-------------------</text>
+<text x="32" y="345" fill="#e4ebf1" xml:space="preserve">All files |     100 |    95.45 |     100 |     100 |                   </text>
+<text x="32" y="368" fill="#e4ebf1" xml:space="preserve"> cli.js   |     100 |    88.88 |     100 |     100 | 16                </text>
+<text x="32" y="391" fill="#e4ebf1" xml:space="preserve"> index.js |     100 |      100 |     100 |     100 |                   </text>
+<text x="32" y="414" fill="#e4ebf1" xml:space="preserve">----------|---------|----------|---------|---------|-------------------</text>
+<text x="32" y="437" fill="#e4ebf1" xml:space="preserve">Test Suites: 1 passed, 1 total</text>
+<text x="32" y="460" fill="#e4ebf1" xml:space="preserve">Tests:       17 passed, 17 total</text>
+<text x="32" y="483" fill="#e4ebf1" xml:space="preserve">Snapshots:   0 total</text>
+<text x="32" y="506" fill="#e4ebf1" xml:space="preserve">Time:        1.317 s</text>
+<text x="32" y="529" fill="#e4ebf1" xml:space="preserve">Ran all test suites.</text>
+<text x="32" y="552" fill="#e4ebf1" xml:space="preserve">Missing: DATABASE_URL</text>
+<text x="32" y="575" fill="#e4ebf1" xml:space="preserve">Empty:   API_KEY</text>
+<text x="32" y="598" fill="#e4ebf1" xml:space="preserve">Extra:   OLD_SETTING (not in the example file)</text>
+<text x="32" y="621" fill="#e4ebf1" xml:space="preserve">Not starting: fix the keys above first</text>
+<text x="32" y="644" fill="#8fdcae" xml:space="preserve">PASS the example finds the missing key</text>
+</g>
+</svg>
