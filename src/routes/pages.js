@@ -1,5 +1,6 @@
 const express = require('express');
 const config = require('../config');
+const { POLICY_VERSION } = require('../constants');
 const catalog = require('../services/catalog-service');
 const { slug } = require('../validate');
 const { AppError } = require('../errors');
@@ -46,6 +47,23 @@ const PAGES = {
     view: 'unsubscribe',
     title: 'Unsubscribe',
     scripts: ['token-page'],
+  },
+  '/privacy': {
+    view: 'privacy',
+    title: 'Privacy Policy',
+    description: 'What this site collects, why, and how to delete it.',
+    version: POLICY_VERSION,
+  },
+  '/terms': {
+    view: 'terms',
+    title: 'Terms of Use',
+    description: 'The rules for using this site and its toolkits.',
+  },
+  '/contact': {
+    view: 'contact',
+    title: 'Contact',
+    description: 'How to report a problem or ask about your data.',
+    contactEmail: config.contactEmail,
   },
   '/account': { view: 'account', title: 'Your account', scripts: ['account'] },
 };

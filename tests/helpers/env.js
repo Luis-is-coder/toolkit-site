@@ -4,6 +4,7 @@ Object.assign(process.env, {
   SESSION_SECRET: 'test-session-secret-that-is-long-enough',
   SITE_URL: 'http://localhost:3000',
   EMAIL_API_KEY: 'test-email-key',
+  CONTACT_EMAIL: 'contact@example.com',
   EMAIL_FROM: 'no-reply@example.com',
   STORAGE_ENDPOINT: 'https://storage.example.com',
   STORAGE_BUCKET: 'test-bucket',

@@ -2,6 +2,7 @@ const { readdirSync, readFileSync } = require('node:fs');
 const path = require('node:path');
 const request = require('supertest');
 const db = require('../src/db');
+const { POLICY_VERSION } = require('../src/constants');
 const { createClient } = require('./helpers/client');
 const { createCategory, createToolkit } = require('./helpers/fixtures');
 
@@ -18,6 +19,9 @@ const PAGES = [
   '/reset-password',
   '/unsubscribe',
   '/account',
+  '/privacy',
+  '/terms',
+  '/contact',
 ];
 
 describe('pages', () => {
@@ -45,6 +49,18 @@ describe('pages', () => {
     expect(box).not.toMatch(/checked/);
     expect(text).toContain('data-sitekey="1x00000000000000000000AA"');
   });
+});
+
+test('the privacy policy names its version and a future operator', async () => {
+  const { text } = await open('/privacy');
+  expect(text).toContain(`Version ${POLICY_VERSION}`);
+  expect(text).toMatch(/transfer this site[\s\S]*future operator/);
+});
+
+test('signup links to the terms and the privacy policy', async () => {
+  const [form] = /<form[\s\S]*<\/form>/.exec((await open('/signup')).text);
+  expect(form).toContain('href="/terms"');
+  expect(form).toContain('href="/privacy"');
 });
 
 describe('category and toolkit pages', () => {

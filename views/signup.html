@@ -46,9 +46,17 @@
       >
     </div>
     <div class="field">
-      <div class="cf-turnstile captcha" data-sitekey="{{siteKey}}"></div>
+      <div
+        class="cf-turnstile captcha"
+        data-sitekey="{{siteKey}}"
+        data-theme="light"
+      ></div>
       <p class="error" data-error="captchaToken" hidden></p>
     </div>
+    <p class="hint">
+      By creating an account you agree to the <a href="/terms">Terms of Use</a>.
+      The <a href="/privacy">Privacy Policy</a> explains how we use your data.
+    </p>
     <button class="button" type="submit">Create account</button>
   </form>
   <p class="section">Already have an account? <a href="/login">Log in</a></p>

@@ -4,6 +4,12 @@ What changed and why, newest first. One entry per feature, matching one commit. 
 
 ## Unreleased
 
+### Privacy Policy, Terms and Contact (S3.7)
+
+- The Privacy Policy shows its version, which is the same number saved with every consent record.
+- New setting `CONTACT_EMAIL`, shown on the contact page and required in production.
+- On phones, the download tag now comes before the README.
+
 ### Web pages (S2.6, S2.7, S2.8)
 
 - Home, category, toolkit, signup, login, password reset, email confirmation, unsubscribe, account, 404 and 500 pages.

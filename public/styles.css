@@ -242,6 +242,7 @@ a {
 }
 
 .board h3 {
+  text-wrap: pretty;
   margin-bottom: 0.35rem;
 }
 
@@ -323,8 +324,13 @@ a {
   align-items: start;
 }
 
+.toolkit .tag {
+  grid-area: 1 / 2 / span 2;
+}
+
 .toolkit .section {
-  margin-top: 2.5rem;
+  margin-top: 0;
+  margin-bottom: 2.5rem;
 }
 
 .tag {
@@ -502,7 +508,8 @@ pre {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .tag {
+  .toolkit .tag {
+    grid-area: auto;
     position: relative;
     top: 0;
   }
@@ -511,6 +518,14 @@ pre {
 @media (max-width: 34rem) {
   main {
     padding-top: 1.75rem;
+  }
+
+  .brand {
+    font-size: 1.1875rem;
+  }
+
+  .menu {
+    gap: 0.75rem;
   }
 
   .board {

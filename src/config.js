@@ -20,6 +20,10 @@ const config = {
   sessionSecret: required('SESSION_SECRET'),
   // Origin only: no path and no trailing slash.
   siteUrl: new URL(required('SITE_URL')).origin,
+  // Shown on the contact page.
+  contactEmail: isProduction
+    ? required('CONTACT_EMAIL')
+    : process.env.CONTACT_EMAIL || 'contact@example.com',
   email: {
     apiKey: required('EMAIL_API_KEY'),
     from: required('EMAIL_FROM'),
