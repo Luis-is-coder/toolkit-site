@@ -3,6 +3,8 @@ const { databaseUrl } = require('./config');
 
 const pool = new Pool({
   connectionString: databaseUrl,
+  // Fail with an error when the database can't be reached, don't hang.
+  connectionTimeoutMillis: 10_000,
   // Idle connections don't keep scripts and tests running.
   allowExitOnIdle: true,
 });

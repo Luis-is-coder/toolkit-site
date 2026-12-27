@@ -18,6 +18,9 @@ const createSession = () =>
     store: new PgStore({
       pool: { query: db.query },
       tableName: 'sessions',
+      // A session ends 7 days after login, however much it is used. Without
+      // this, a stolen cookie would work for as long as someone kept using it.
+      disableTouch: true,
       pruneSessionInterval: config.isProduction ? 60 * 60 : false,
     }),
     name: COOKIE_NAME,

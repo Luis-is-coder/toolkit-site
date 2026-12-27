@@ -66,7 +66,7 @@ function createApp() {
   app.use('/api', meRoutes);
 
   app.use(express.static(PUBLIC, { index: false }));
-  app.use(pageRoutes);
+  app.use(limits.page, pageRoutes);
 
   app.use(notFound);
   app.use(errorHandler);

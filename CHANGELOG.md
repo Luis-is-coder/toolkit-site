@@ -4,6 +4,13 @@ What changed and why, newest first. One entry per feature, matching one commit. 
 
 ## Unreleased
 
+### Security review of the backend (S2.5)
+
+- Fixed: a session now really ends after 7 days. Before, each request extended it, so a stolen cookie could work forever.
+- Fixed: wrong passwords are now also counted per account, which stops guessing from many addresses.
+- Fixed: pages that read the database have a rate limit, and a database that can't be reached gives an error instead of hanging.
+- All findings, also the accepted ones, are in `docs/security-review.md`.
+
 ### Privacy Policy, Terms and Contact (S3.7)
 
 - The Privacy Policy shows its version, which is the same number saved with every consent record.

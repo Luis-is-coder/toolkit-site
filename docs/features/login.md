@@ -1,6 +1,6 @@
 # Feature: login and logout
 
-- **`POST /api/auth/login`** takes `email` and `password`. Success: `200` with `user`, and a session cookie that lasts 7 days.
+- **`POST /api/auth/login`** takes `email` and `password`. Success: `200` with `user`, and a session that ends after 7 days, however much it is used.
 - **`POST /api/auth/logout`** returns `204`, deletes the session row and clears the cookie. It also works when logged out.
 - **`GET /api/auth/session`** returns `200` with `user` (`name`, `email`, `emailVerified`, `marketingOptIn`), or `null` when logged out. Every page uses it to draw its menu.
 - **Unverified users can log in**, so the site can offer them a new link. They can't download.
