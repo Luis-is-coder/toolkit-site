@@ -4,6 +4,13 @@ What changed and why, newest first. One entry per feature, matching one commit. 
 
 ## Unreleased
 
+### Web pages (S2.6, S2.7, S2.8)
+
+- Home, category, toolkit, signup, login, password reset, email confirmation, unsubscribe, account, 404 and 500 pages.
+- Plain HTML, CSS and JavaScript with no framework or build step. The server fills in titles and summaries, so links preview properly.
+- The home page is a tool board: filled shapes are categories with toolkits, dashed outlines are still empty.
+- A strict content security policy: scripts only from this site and Cloudflare Turnstile.
+
 ### Account, unsubscribe and clean-up (S2.2)
 
 - `/api/me` (view, change marketing choice, delete account), `/api/me/downloads` and `/api/unsubscribe`.

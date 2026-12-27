@@ -1,0 +1,25 @@
+<div class="panel">
+  <h1>Check your email</h1>
+  <p>
+    Open the link we sent you to confirm your address. It works for 60 minutes.
+    After that you can download toolkits.
+  </p>
+  <h2 class="section">No email?</h2>
+  <p>Look in your spam folder, or get a new link. You can ask once a minute.</p>
+  <form id="email-request" data-path="/auth/resend-verification" novalidate>
+    <p data-notice role="status" hidden></p>
+    <div class="field">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        required
+        aria-describedby="email-error"
+      />
+      <p class="error" id="email-error" data-error="email" hidden></p>
+    </div>
+    <button class="button" type="submit">Send a new link</button>
+  </form>
+</div>

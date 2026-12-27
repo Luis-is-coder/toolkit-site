@@ -1,0 +1,98 @@
+const express = require('express');
+const config = require('../config');
+const catalog = require('../services/catalog-service');
+const { slug } = require('../validate');
+const { AppError } = require('../errors');
+const { render } = require('../views');
+
+const TURNSTILE = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+
+// Pages with no data from the database: address -> view and its details.
+const PAGES = {
+  '/': {
+    view: 'home',
+    description:
+      'Free, MIT-licensed toolkits for developers: seed data, configs, test suites and checklists, each one tested on a clean machine.',
+    scripts: ['home'],
+  },
+  '/signup': {
+    view: 'signup',
+    title: 'Sign up',
+    scripts: ['signup', TURNSTILE],
+    siteKey: config.captcha.siteKey,
+  },
+  '/login': { view: 'login', title: 'Log in', scripts: ['login'] },
+  '/check-email': {
+    view: 'check-email',
+    title: 'Check your email',
+    scripts: ['email-request'],
+  },
+  '/verify-email': {
+    view: 'verify-email',
+    title: 'Confirm your email',
+    scripts: ['token-page'],
+  },
+  '/forgot-password': {
+    view: 'forgot-password',
+    title: 'Reset your password',
+    scripts: ['email-request'],
+  },
+  '/reset-password': {
+    view: 'reset-password',
+    title: 'Choose a new password',
+    scripts: ['reset-password'],
+  },
+  '/unsubscribe': {
+    view: 'unsubscribe',
+    title: 'Unsubscribe',
+    scripts: ['token-page'],
+  },
+  '/account': { view: 'account', title: 'Your account', scripts: ['account'] },
+};
+
+const router = express.Router();
+
+for (const [address, { view, ...details }] of Object.entries(PAGES)) {
+  const html = render(view, details);
+  router.get(address, (_req, res) => res.send(html));
+}
+
+// An address that isn't a valid slug can't exist, so it's a 404, not a 400.
+function slugFrom(req) {
+  const result = slug.safeParse(req.params.slug);
+  if (!result.success) throw new AppError(404, 'Not found');
+  return result.data;
+}
+
+router.get('/categories/:slug', async (req, res) => {
+  const wanted = slugFrom(req);
+  const categories = await catalog.listCategories();
+  const category = categories.find((c) => c.slug === wanted);
+  if (!category) throw new AppError(404, 'Category not found');
+  res.send(
+    render('category', {
+      title: category.title,
+      description: category.description,
+      scripts: ['category'],
+      heading: category.title,
+      summary: category.description,
+    }),
+  );
+});
+
+router.get('/toolkits/:slug', async (req, res) => {
+  const toolkit = await catalog.getToolkit(slugFrom(req));
+  res.send(
+    render('toolkit', {
+      title: toolkit.title,
+      description: toolkit.summary,
+      scripts: ['toolkit'],
+      heading: toolkit.title,
+      summary: toolkit.summary,
+      category: toolkit.category,
+      categoryTitle: toolkit.categoryTitle,
+    }),
+  );
+});
+
+module.exports = router;

@@ -1,3 +1,4 @@
+const path = require('node:path');
 const express = require('express');
 const helmet = require('helmet');
 const config = require('./config');
@@ -10,7 +11,27 @@ const { createLimits } = require('./middleware/rate-limit');
 const { requestId } = require('./middleware/request-id');
 const { createAuthRoutes } = require('./routes/auth');
 const catalogRoutes = require('./routes/catalog');
+const pageRoutes = require('./routes/pages');
 const { notFound, errorHandler } = require('./middleware/errors');
+
+const TURNSTILE = 'https://challenges.cloudflare.com';
+const PUBLIC = path.join(__dirname, '..', 'public');
+
+const securityHeaders = helmet({
+  contentSecurityPolicy: {
+    useDefaults: false,
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'", TURNSTILE],
+      frameSrc: [TURNSTILE],
+      objectSrc: ["'none'"],
+      baseUri: ["'none'"],
+      formAction: ["'self'"],
+      frameAncestors: ["'none'"],
+      ...(config.isProduction && { upgradeInsecureRequests: [] }),
+    },
+  },
+});
 
 // Builds the app without listening, so tests can use it directly.
 function createApp() {
@@ -19,7 +40,7 @@ function createApp() {
   app.set('trust proxy', config.trustProxyHops);
 
   app.use(requestId);
-  app.use(helmet());
+  app.use(securityHeaders);
   // Before the JSON parser, because uploads here are plain files.
   if (
     !config.isProduction &&
@@ -43,6 +64,9 @@ function createApp() {
   app.use('/api', catalogRoutes);
   app.use('/api', createDownloadRoutes(limits));
   app.use('/api', meRoutes);
+
+  app.use(express.static(PUBLIC, { index: false }));
+  app.use(pageRoutes);
 
   app.use(notFound);
   app.use(errorHandler);

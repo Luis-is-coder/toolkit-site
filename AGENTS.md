@@ -38,7 +38,8 @@ src/
   routes/         HTTP only: validate input, call a service, send the response
   services/       business logic and SQL
   middleware/     auth, CSRF, rate limits, 404 and error handlers
-public/           frontend pages and assets; never toolkit files
+views/            page bodies, wrapped by layout.html
+public/           CSS, browser scripts and images; never toolkit files
 migrations/       node-pg-migrate files
 scripts/          command-line scripts run through npm
 tests/            Jest + Supertest, one file per feature

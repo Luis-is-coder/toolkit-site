@@ -1,18 +1,6 @@
 const config = require('../config');
+const { escapeHtml } = require('../escape-html');
 const { LIFETIME_MINUTES } = require('./token-service');
-
-const escapeHtml = (text) =>
-  text.replace(
-    /[&<>"']/g,
-    (char) =>
-      ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;',
-      })[char],
-  );
 
 // The only function that talks to the email provider (Resend).
 async function send({ to, subject, text, html }) {
