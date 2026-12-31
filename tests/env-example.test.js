@@ -14,6 +14,7 @@ const REQUIRED_KEYS = [
   'EMAIL_FROM',
   'SITE_URL',
   'CAPTCHA_SECRET',
+  'CAPTCHA_SITE_KEY',
 ];
 
 describe('.env.example', () => {

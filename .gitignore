@@ -17,6 +17,12 @@ coverage/
 # Toolkit archives (never stored in this repo)
 *.zip
 
+# Work folder of npm run pack
+.pack/
+
+# Files saved by the local storage stand-in
+.dev-storage/
+
 # Logs
 *.log
 
@@ -24,6 +30,10 @@ coverage/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# The owner's own notes, only on this computer
+BLOCKED.md
+DECISIONS.md
 
 # Claude Code personal settings
 .claude/settings.local.json
