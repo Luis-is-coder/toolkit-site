@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
 <rect width="1200" height="675" fill="#16283a"/>
 <g font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="18">
-<text x="32" y="44" fill="#f5b700" font-weight="bold">agent-rules-node-postgres 1.0, tested 2026-12-27</text>
+<text x="32" y="44" fill="#f5b700" font-weight="bold">agent-rules-node-postgres 1.0, tested 2026-12-31</text>
 <text x="32" y="92" fill="#e4ebf1" xml:space="preserve">$ sh verify/run.sh   (docker:cli)</text>
 <text x="32" y="115" fill="#8fdcae" xml:space="preserve">PASS the 3 rules files hold no invisible characters, comments or links</text>
 <text x="32" y="138" fill="#8fdcae" xml:space="preserve">PASS AGENTS.md and .cursorrules are the same</text>
 <text x="32" y="161" fill="#8fdcae" xml:space="preserve">PASS the 5 tasks and the scoring sheet cover all 10 rules</text>
 <text x="32" y="184" fill="#8fdcae" xml:space="preserve">PASS score.js adds up the sheet</text>
-<text x="32" y="207" fill="#e4ebf1" xml:space="preserve">✔ needs a login (153.456958ms)</text>
-<text x="32" y="230" fill="#e4ebf1" xml:space="preserve">✔ creates a note that only its owner sees (52.54126ms)</text>
-<text x="32" y="253" fill="#e4ebf1" xml:space="preserve">✔ refuses a note without a title (9.952977ms)</text>
+<text x="32" y="207" fill="#e4ebf1" xml:space="preserve">✔ needs a login (236.259564ms)</text>
+<text x="32" y="230" fill="#e4ebf1" xml:space="preserve">✔ creates a note that only its owner sees (73.90735ms)</text>
+<text x="32" y="253" fill="#e4ebf1" xml:space="preserve">✔ refuses a note without a title (7.403948ms)</text>
 <text x="32" y="276" fill="#e4ebf1" xml:space="preserve">ℹ tests 3</text>
 <text x="32" y="299" fill="#e4ebf1" xml:space="preserve">ℹ suites 0</text>
 <text x="32" y="322" fill="#e4ebf1" xml:space="preserve">ℹ pass 3</text>
@@ -17,7 +17,7 @@
 <text x="32" y="368" fill="#e4ebf1" xml:space="preserve">ℹ cancelled 0</text>
 <text x="32" y="391" fill="#e4ebf1" xml:space="preserve">ℹ skipped 0</text>
 <text x="32" y="414" fill="#e4ebf1" xml:space="preserve">ℹ todo 0</text>
-<text x="32" y="437" fill="#e4ebf1" xml:space="preserve">ℹ duration_ms 503.659468</text>
+<text x="32" y="437" fill="#e4ebf1" xml:space="preserve">ℹ duration_ms 688.613876</text>
 <text x="32" y="460" fill="#8fdcae" xml:space="preserve">PASS the sample repo works with PostgreSQL 17</text>
 </g>
 </svg>
