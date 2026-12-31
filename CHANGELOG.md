@@ -1,6 +1,6 @@
 # Changelog
 
-What changed and why, newest first. One entry per feature, matching one commit. Choices are explained in [DECISIONS.md](DECISIONS.md); anything waiting on the owner is in [BLOCKED.md](BLOCKED.md).
+What changed and why, newest first. One entry per feature, matching one commit.
 
 ## Unreleased
 

@@ -2,7 +2,7 @@
 
 A website where developers download free, tested toolkits: seed data, configs, test suites, checklists and more. Browsing is open to everyone. Downloading needs a free account with a confirmed email.
 
-**Status:** built and tested locally. Not deployed yet. [BLOCKED.md](BLOCKED.md) lists what's left before launch.
+**Status:** built and tested locally. Not deployed yet. [docs/launch.md](docs/launch.md) has the steps to launch.
 
 The toolkits live in a separate private repo, `toolkit-packs`, which tests them and publishes them to this site.
 
@@ -72,7 +72,6 @@ A request passes through these layers:
 
 - `git log --oneline --reverse` shows the build order, with one commit per feature.
 - [CHANGELOG.md](CHANGELOG.md) says what changed and why.
-- [DECISIONS.md](DECISIONS.md) lists the choices made along the way.
 
 ## Licence
 

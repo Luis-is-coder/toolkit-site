@@ -31,5 +31,9 @@ coverage/
 Thumbs.db
 .vscode/
 
+# The owner's own notes, only on this computer
+BLOCKED.md
+DECISIONS.md
+
 # Claude Code personal settings
 .claude/settings.local.json
