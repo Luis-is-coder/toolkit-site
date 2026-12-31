@@ -4,6 +4,12 @@ What changed and why, newest first. One entry per feature, matching one commit. 
 
 ## Unreleased
 
+### Stronger password rules (OWASP)
+
+- New passwords need at least 15 characters instead of 10, because there's no second login step.
+- Signup and password reset refuse passwords known from data leaks. Only 5 characters of a hash are sent to Have I Been Pwned.
+- The Privacy Policy explains this check.
+
 ### README, launch runbook and weekly clean-up (S4)
 
 - `README.md` explains the structure and how to run the site.

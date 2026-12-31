@@ -73,6 +73,7 @@ describe('POST /api/auth/signup', () => {
     ['email', { email: undefined }],
     ['email', { email: { $ne: null } }],
     ['password', { password: 'short' }],
+    ['password', { password: 'a'.repeat(14) }],
     ['password', { password: 'a'.repeat(129) }],
     ['marketingOptIn', { marketingOptIn: 'yes' }],
   ])('an invalid %s gives 400 (%j)', async (field, change) => {

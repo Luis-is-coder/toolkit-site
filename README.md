@@ -38,6 +38,7 @@ The site starts with 7 empty categories. To fill them, keep it running and follo
 Browser ──> Express app (src/) ──> Postgres      users, sessions, toolkits
    │             │
    │             ├──> Resend                     emails
+   │             ├──> Have I Been Pwned          leaked password check
    │             └──> Cloudflare Turnstile       "are you human" check on signup
    │
    └──> private storage bucket (R2)              zips, only with a 5-minute link

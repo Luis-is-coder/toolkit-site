@@ -2,6 +2,7 @@ const express = require('express');
 const { z } = require('zod');
 const accounts = require('../services/account-service');
 const captcha = require('../services/captcha-service');
+const leakedPasswords = require('../services/leaked-password-service');
 const { startSession, endSession } = require('../middleware/session');
 const { currentUser, publicUser } = require('../middleware/auth');
 const { parse } = require('../validate');
@@ -21,9 +22,10 @@ const emailField = z
   .max(254, 'Enter a valid email')
   .pipe(z.email('Enter a valid email'));
 
+// OWASP's minimum for a password without a second login step.
 const newPassword = z
   .string('Enter a password')
-  .min(10, 'Use at least 10 characters')
+  .min(15, 'Use at least 15 characters')
   .max(128, 'Use at most 128 characters');
 
 const signupBody = z.object({
@@ -54,6 +56,7 @@ function createAuthRoutes(limits) {
 
   router.post('/signup', limits.signup, async (req, res) => {
     const body = parse(signupBody, req.body);
+    await leakedPasswords.check(body.password);
     // Checked last: a token works once, so a typo in the form must not use it.
     await captcha.check(req.body.captchaToken, req.ip);
     await accounts.signup(body);
@@ -92,6 +95,7 @@ function createAuthRoutes(limits) {
         z.object({ token: tokenField, password: newPassword }),
         req.body,
       );
+      await leakedPasswords.check(password);
       await accounts.resetPassword(token, password);
       res.json({ message: 'Your password is changed. You can log in now.' });
     },
